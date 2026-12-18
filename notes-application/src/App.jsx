@@ -1,0 +1,76 @@
+import React, { useState } from "react";
+
+const App = () => {
+  const [heading, setHeading] = useState("");
+  const [note, setNote] = useState("");
+
+  const [task, setTask] = useState([]);
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+
+    const copyTask = [...task]; //copy of task array initially task is empty
+
+    copyTask.push({ heading, note }); // push/add note into copyTask array
+
+    setTask(copyTask); //replace copyTask array with original Task Array
+
+    console.log(task);
+
+    setHeading("");
+    setNote("");
+  };
+
+  return (
+    <div className="bg-black text-white lg:flex h-screen">
+      <form
+        onSubmit={(e) => {
+          submitHandler(e);
+        }}
+        className="flex flex-col gap-4 p-10 items-start lg:w-1/2"
+      >
+        {/* Note Heading Input */}
+        <input
+          type="text"
+          placeholder="Notes Heading"
+          className="px-5 py-2 border-2 rounded w-full outline-none"
+          value={heading}
+          onChange={(e) => {
+            setHeading(e.target.value);
+          }}
+        />
+        {/* Note Detail Input */}
+        <textarea
+          type="text"
+          className="px-5 py-2 border-2 rounded w-full outline-none h-32"
+          placeholder="Notes Details"
+          value={note}
+          onChange={(e) => {
+            setNote(e.target.value);
+          }}
+        />
+        <button className="bg-white text-black px-5 py-2 rounded w-full outline-none">
+          Add Note
+        </button>
+      </form>
+
+      <div className="lg:w-1/2 p-10">
+        <h1>Recent Notes</h1>
+        <div className="flex flex-wrap mt-6 h-full overflow-auto gap-6 m-5">
+          {task.map((elem, idx) => {
+            return (
+              <div key={idx} className="h-52 w-40 rounded-xl bg-white">
+                <h1 className="text-black px-4 py-4 text-xl font-bold leading-tight">
+                  {elem.heading}
+                </h1>
+                <p className="text-black px-4">{elem.note}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
