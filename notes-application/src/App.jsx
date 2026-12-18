@@ -29,6 +29,7 @@ const App = () => {
         }}
         className="flex flex-col gap-4 p-10 items-start lg:w-1/2"
       >
+        <h1 className="font-extrabold text-2xl">Add Notes</h1>
         {/* Note Heading Input */}
         <input
           type="text"
@@ -55,7 +56,7 @@ const App = () => {
       </form>
 
       <div className="lg:w-1/2 p-10">
-        <h1>Recent Notes</h1>
+        <h1 className="font-extrabold text-2xl">Recent Notes</h1>
         <div className="flex flex-wrap mt-6 h-full overflow-auto gap-6 m-5">
           {task.map((elem, idx) => {
             return (
@@ -63,7 +64,9 @@ const App = () => {
                 <h1 className="text-black px-4 py-4 text-xl font-bold leading-tight">
                   {elem.heading}
                 </h1>
-                <p className="text-black px-4">{elem.note}</p>
+                <p className="px-4 mt-2 leading-tight font-medium text-gray-500">
+                  {elem.note}
+                </p>
               </div>
             );
           })}
