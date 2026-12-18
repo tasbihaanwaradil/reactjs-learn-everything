@@ -60,7 +60,10 @@ const App = () => {
         <div className="flex flex-wrap mt-6 h-full overflow-auto gap-6 m-5">
           {task.map((elem, idx) => {
             return (
-              <div key={idx} className="h-52 w-40 rounded-xl bg-white">
+              <div
+                key={idx}
+                className="h-52 w-40 rounded-xl bg-cover bg-[url('https://static.vecteezy.com/system/resources/previews/037/152/677/non_2x/sticky-note-paper-background-free-png.png')]"
+              >
                 <h1 className="text-black px-4 py-4 text-xl font-bold leading-tight">
                   {elem.heading}
                 </h1>
