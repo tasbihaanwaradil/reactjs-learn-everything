@@ -21,6 +21,14 @@ const App = () => {
     setNote("");
   };
 
+  //Delete a note
+  const deleteNote = (idx) => {
+    const copyTask = [...task];
+    copyTask.splice(idx, 1);
+
+    setTask(copyTask);
+  };
+
   return (
     <div className="bg-black text-white lg:flex h-screen">
       <form
@@ -57,7 +65,7 @@ const App = () => {
 
       <div className="lg:w-1/2 p-10">
         <h1 className="font-extrabold text-2xl">Recent Notes</h1>
-        <div className="flex flex-wrap mt-6 h-full overflow-auto gap-6 m-5">
+        <div className="flex flex-wrap mt-6 h-[90%] overflow-auto gap-6 m-5">
           {task.map((elem, idx) => {
             return (
               <div
@@ -65,7 +73,11 @@ const App = () => {
                 className="relative h-52 w-40 rounded-xl bg-cover bg-[url('https://static.vecteezy.com/system/resources/previews/037/152/677/non_2x/sticky-note-paper-background-free-png.png')]"
               >
                 <h2 className="absolute text-black top-5 right-5 bg-red-500 rounded-full text-white">
-                  <X />
+                  <X
+                    onClick={() => {
+                      deleteNote(idx);
+                    }}
+                  />
                 </h2>
                 <h1 className="text-black px-4 py-4 mt-5 text-xl font-bold leading-tight">
                   {elem.heading}
